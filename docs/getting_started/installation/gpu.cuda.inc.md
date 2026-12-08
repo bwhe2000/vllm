@@ -178,6 +178,8 @@ uv pip install -e . --torch-backend=auto
 !!! note "CUDA Architecture & PTX Flags"
     vLLM normalizes CUDA architectures on a per-source basis to optimize build times and wheel sizes. Global `+PTX` requests in `TORCH_CUDA_ARCH_LIST` (e.g., `TORCH_CUDA_ARCH_LIST="8.0+PTX"`) are ignored for general extension targets; vLLM generates PTX only for specific internal kernels that require it.
 
+    For a plain or family Rubin target (`10.7` or `10.7f`), vLLM prefers a matching target declared by the kernel and can reuse a compatible family image such as `10.0f` or `10.3f`. A mixed build shares an already selected family image when it covers Rubin. An explicit `10.7a` request compiles compatible code for `10.7a`. A plain target also retains an available plain kernel variant at the same compute capability, preserving its forward compatibility alongside specialized code.
+
 !!! tip
     Building from source requires a lot of compilation. If you are building from source repeatedly, it's more efficient to cache the compilation results.
 
